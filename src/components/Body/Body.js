@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
-import { Intro, CompanyBanners, Features, Ending } from './scenes'
+import { Intro, ProcessDevelopment, Ending } from './scenes'
+import ScrollTracker from '../general/ScrollTracker/ScrollTracker';
 
 let jk = 1;
-
+    
 function Body() {
     useEffect(() => {
 
@@ -10,9 +11,9 @@ function Body() {
 
     return (
         <div id='body'>
+            <ScrollTracker />
             <Intro />
-            <CompanyBanners />
-            <Features />
+            <ProcessDevelopment />
             {Ending(jk, jk, jk)}
         </div>
     );

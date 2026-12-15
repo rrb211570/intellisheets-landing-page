@@ -1,19 +1,24 @@
-$orange-sail: #FCF5E5;
+$white-sail: #FCF5E5;
 $brown-boat: rgb(99, 55, 0);
 
 .box-drift {
-    position: absolute;
+    position: fixed;
     width: 100px;
     height: 90vh;
-    top: 200vh;
-    left: 10%; // ani initial
+    top: 0;
     // border: solid 4px red;
     // animation: doDrift 16s infinite;
-    transition: top 1s ease-out 0.5s;
+    transform: translateY(100vh);
 }
 
-.box-drift.rise {
-    top: 125vh;
+.box-drift.boat-enter {
+    transform: translateY(var(--ending-scene-offset, 3vh));
+    transition: transform 1s ease-out;
+}
+
+.box-drift.boat-reset {
+    transform: translateY(100vh);
+    transition: transform 0.2s ease-out;
 }
 
 .box-bob {
@@ -32,7 +37,7 @@ $brown-boat: rgb(99, 55, 0);
 }
 
 .left-sail {
-    background: $orange-sail;
+    background: $white-sail;
     position: absolute;
     top: 20%;
     left: 5%;
@@ -43,7 +48,7 @@ $brown-boat: rgb(99, 55, 0);
 }
 
 .right-sail {
-    background: $orange-sail;
+    background: $white-sail;
     position: absolute;
     top: 5%;
     left: 50%;

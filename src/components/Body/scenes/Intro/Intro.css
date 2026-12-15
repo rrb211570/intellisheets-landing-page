@@ -1,11 +1,13 @@
 #intro {
-    background-image: url(../../../../../public/bg3.jpg);
-    background-size: auto 100vh;
-    height: 300vh;
+    background-image:
+        linear-gradient(to bottom, transparent calc(100% - 15vh), #151515 100%),
+        url(../../../../../public/bg3.jpg);
+    background-size: 100% 100%, auto 100vh;
+    background-repeat: no-repeat, repeat;
+    height: 405vh;
 }
 
 #intro__muteLayer{
     height: 100%;
-    background-color: #151515;
-    opacity: 0.9;
+    background-color: rgba(21, 21, 21, 0.9);
 }

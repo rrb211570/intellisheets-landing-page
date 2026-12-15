@@ -9,14 +9,7 @@ function FeatureRoadmap() {
 
     return (
         <div style={{ height: '100%', width: '100%' }}>
-            <div className='trapezoidBanner'></div>
             <div id='featureRoadmap' className="flexRowAround" style={{ width: '100%' }}>
-                <div style={{ paddingLeft: '15%' }}>
-                    <HeartbeatButton textValue='Alpha 2022' size='normal' />
-                </div>
-                <div style={{ paddingRight: '15%' }}>
-                    <HeartbeatButton textValue='Beta 2023' size='normal' />
-                </div>
             </div>
         </div>
     );

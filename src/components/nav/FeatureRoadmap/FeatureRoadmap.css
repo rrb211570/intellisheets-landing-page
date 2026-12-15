@@ -1,13 +1,16 @@
 #featureRoadmap {
     color: black;
     height: 100%;
+    
 }
 
 .trapezoidBanner {
     z-index: -1;
     position: absolute;
-    width: 25%;
-    border-left: 30px solid transparent;
-    border-right: 30px solid transparent;
-    border-top: 45px solid white;
+    width: calc(25% + 60px);
+    height: 45px;
+    background-image: url(../../../../public/grayLinen.jpeg);
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 30px 100%);
   }

@@ -1,17 +1,45 @@
 .ending__waves {
-    position: relative;
+    position: fixed;
+    top: calc(82vh + var(--ending-scene-offset, 3vh));
+    left: 0;
     width: 100%;
     height: 15vh;
-    top: 80vh;
-    margin-bottom: -7px;
-    /*Fix for safari gap*/
     min-height: 100px;
     max-height: 150px;
-    transition: top 1s ease-out 0.5s;
+    margin-bottom: -7px;
+    transform: translateY(25vh); /* Hidden below the viewport */
+    z-index: 4;
 }
 
-.ending__waves.rise{
-    top: 0;
+.ending__oceanBackground {
+    position: fixed;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 5vh;
+    background-color: #002147;
+    transform: translateY(100%);
+}
+
+.ending__oceanBackground.wave-enter {
+    transform: translateY(0);
+    transition: transform 1s ease-out;
+}
+
+.ending__oceanBackground.wave-reset {
+    transform: translateY(100%);
+    transition: transform 0.2s ease-out;
+}
+
+.ending__waves.wave-enter {
+    transform: translateY(0);
+    transition: transform 1s ease-out;
+}
+
+.ending__waves.wave-reset {
+    transform: translateY(25vh);
+    transition: transform 0.2s ease-out;
 }
 
 .parallax>use {

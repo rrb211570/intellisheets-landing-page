@@ -1,6 +1,5 @@
 import Intro from "./Intro/Intro";
-import CompanyBanners from "./CompanyBanners/CompanyBanners";
-import Features from "./Features/Features";
+import ProcessDevelopment from "./ProcessDevelopment/ProcessDevelopment";
 import Ending from "./Ending/Ending";
 
-export {Intro, CompanyBanners, Features, Ending};
+export {Intro, ProcessDevelopment, Ending};

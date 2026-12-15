@@ -4,24 +4,42 @@ import './Stage0.css'
 
 function Stage0() {
     useEffect(() => {
-        document.querySelector('#intro_stage0__mainMessage').classList.remove('active');
-        let blah = setTimeout(() => {
-            document.querySelector('#intro_stage0__mainMessage').classList.remove('showSlowly');
-            document.querySelector('#intro_stage0__mainMessage').classList.add('hide');
+        const section = document.querySelector('#intro_stage0');
+        const positioner = document.querySelector('#intro_stage0__messagePositioner');
+        const mainMessage = document.querySelector('#intro_stage0__mainMessage');
+        const logo = document.querySelector('.initialNav img[alt="Datafolio logo"]');
+        const indicator = document.querySelector('#intro_stage1__dashboardProgress');
+        if (!section || !positioner || !mainMessage || !logo || !indicator) return undefined;
+
+        const updateMessagePosition = () => {
+            const sectionTop = section.getBoundingClientRect().top;
+            const logoBottom = logo.getBoundingClientRect().bottom - sectionTop;
+            const indicatorTop = indicator.getBoundingClientRect().top - sectionTop;
+            positioner.style.top = `${(logoBottom + indicatorTop) / 2}px`;
+        };
+
+        updateMessagePosition();
+        window.addEventListener('resize', updateMessagePosition);
+        mainMessage.classList.remove('active');
+        const hideTimeout = setTimeout(() => {
+            mainMessage.classList.remove('showSlowly');
+            mainMessage.classList.add('hide');
         }, 1000);
+
+        return () => {
+            window.removeEventListener('resize', updateMessagePosition);
+            clearTimeout(hideTimeout);
+        };
     }, []);
 
     return (
         <div id='intro_stage0'>
             <div id='intro_stage0__panel'>
-                <div className='flexRow' style={{ marginTop: '8%' }}>
-                    <div style={{ width: '65%' }}>
-                        <p id='intro_stage0__mainMessage' className='showSlowly active'>Data dashboards, customized
-                            <br /> for
-                            <span id='intro_stage0__your'> your</span> needs
-                        </p>
-                        <HeartbeatButton textValue='Get started' styling={{ positioning: { marginTop: '10%' } }} size='large'></HeartbeatButton>
-                    </div>
+                <div id='intro_stage0__messagePositioner'>
+                    <p id='intro_stage0__mainMessage' className='showSlowly active'>Constructed: Multi-domain
+                        <br />
+                        <span id='intro_stage0__your'> systems</span> thinking
+                    </p>
                 </div>
                 <div>
 

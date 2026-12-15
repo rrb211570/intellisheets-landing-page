@@ -8,6 +8,7 @@ const SLIDE_FROM_RIGHT = 'slideFromRight';
 
 function BulletSlider({ COMPONENT_HEADER, ELEM_ID, numElems, contents, styling, ButtonLeft, ButtonRight, animationLeft, animationRight }) {
     const [visibleElemNum, setVisibleElemNum] = useState(0);
+    const bulletsBelow = styling.bulletsBelow === true;
 
     const bullets = Array.from({ length: numElems }, (v, i) => {
         let customStyling = i == 0 ? { marginLeft: '1vw' } : i == numElems - 1 ? { marginRight: '1vw' } : {};
@@ -36,11 +37,11 @@ function BulletSlider({ COMPONENT_HEADER, ELEM_ID, numElems, contents, styling, 
             <div style={{ ...styling.buttonLeft }}>
                 <ButtonLeft classId={COMPONENT_HEADER + 'sliderButtonLeft'} direction='left' handler={slideElemLeft}></ButtonLeft>
             </div>
-            <div style={{ height: '100%', width: '100%' }}>
-                <div id={COMPONENT_HEADER + 'slider'} className='center' style={{ height: '90%', width: '100%', position: 'relative' }}>
+            <div style={{ height: '100%', width: '100%', display: bulletsBelow ? 'flex' : undefined, flexDirection: bulletsBelow ? 'column' : undefined }}>
+                <div id={COMPONENT_HEADER + 'slider'} className='center' style={{ height: bulletsBelow ? undefined : '90%', width: '100%', position: 'relative', flex: bulletsBelow ? '1 1 0' : undefined, minHeight: bulletsBelow ? 0 : undefined }}>
                     {contents[visibleElemNum]}
                 </div>
-                <div id={COMPONENT_HEADER + 'sliderBullets'} className='flexRow' style={{ justifyContent: 'center', ...styling.bullets }} >
+                <div id={COMPONENT_HEADER + 'sliderBullets'} className='flexRow' style={{ justifyContent: 'center', ...styling.bullets, ...(bulletsBelow ? { position: 'static', flex: '0 0 24px' } : {}) }} >
                     {bullets}
                 </div>
             </div>

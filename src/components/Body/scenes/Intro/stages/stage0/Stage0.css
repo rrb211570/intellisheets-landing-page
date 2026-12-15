@@ -3,6 +3,7 @@
 }
 
 #intro_stage0 {
+    position: relative;
     height: 100vh;
 }
 
@@ -11,13 +12,24 @@
     padding: 4% 10% 0% 10%;
 }
 
+#intro_stage0__messagePositioner {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    display: flex;
+    align-items: center;
+    width: 52%;
+    transform: translateY(-50%);
+}
+
 #intro_stage0__mainMessage {
+    width: 100%;
     margin: 0;
     text-align: left;
     font-family: Graphik Web Regular;
     font-weight: 1000;
-    color: white;
-    font-size: calc(10px + 10vmin);
+    color: #F2E6CF;
+    font-size: clamp(2rem, 6vw, 10rem);
 }
 
 .showSlowly {

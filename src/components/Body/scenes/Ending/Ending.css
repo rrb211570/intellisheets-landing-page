@@ -1,7 +1,8 @@
 #ending {
     position: relative;
-    height: 215vh;
-    overflow: hidden;
+    height: 265vh;
+    overflow: clip;
+    --ending-scene-offset: 3vh;
 }
 
 #cloudsDiv {
@@ -21,4 +22,10 @@
 
 .cloudsDiv.rotate {
     rotate: 180deg;
+}
+
+#boat.fix {
+    position: fixed;
+    top: 100vh;
+    transition: top 4s ease-out 0.5s;
 }

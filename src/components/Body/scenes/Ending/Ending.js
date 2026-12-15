@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import Quotes from './Quotes/Quotes';
-import SignUp from './SignUp/SignUp';
 import './Ending.css';
 import './css/clouds.css';
 import './css/boat.scss';
@@ -61,7 +60,6 @@ function Ending() {
                 </div>
             </div>
             <Quotes />
-            <SignUp />
             <svg id='ending__waves' className="ending__waves" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink"
                 viewBox="0 14 150 40" preserveAspectRatio="none" shapeRendering="auto">
                 <defs>
@@ -74,7 +72,7 @@ function Ending() {
                     <use xlinkHref="#gentle-wave" x="48" y="-9" fill="rgba(0, 33, 71, 0.7)" />
                 </g>
             </svg>
-            <div style={{ position: 'absolute', height: '5vh', backgroundColor: 'rgba(0, 33, 71, 1.0)' }}></div>
+            <div id='ending__oceanBackground' className='ending__oceanBackground wave-reset'></div>
         </div>
     );
 }
