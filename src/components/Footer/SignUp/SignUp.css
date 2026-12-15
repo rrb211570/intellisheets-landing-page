@@ -1,0 +1,29 @@
+#signUp {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    justify-content: space-around;
+}
+
+.signUp__panel {
+    position: absolute;
+    top: 5vh;
+    transition: all 0.8s ease;
+}
+
+.signUp__panel.slow {
+    transition: all 3s ease;
+}
+
+.signUp__panel.reveal {
+    opacity: 1;
+    top: 10vh;
+    width: 40vw;
+}
+
+#signUp__msg {
+    font-family: 'Century Gothic';
+    font-size: 2rem;
+    color: black;
+    margin: 0;
+}

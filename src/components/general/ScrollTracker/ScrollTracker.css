@@ -1,0 +1,92 @@
+.scrollTracker {
+    position: fixed;
+    top: 15vh;
+    right: 2.5vw;
+    z-index: 11;
+    width: 18px;
+    height: 70vh;
+    pointer-events: none;
+}
+
+.scrollTracker__line {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 8px;
+    height: 100%;
+    border-radius: 999px;
+    background: #FBF9F0;
+    box-shadow: inset 1px 0 1px rgba(255, 255, 255, 0.7), inset -1px 0 2px rgba(50, 24, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: opacity 300ms ease;
+}
+
+.scrollTracker__line::before {
+    top: -3px;
+}
+
+.scrollTracker__line::after {
+    bottom: -3px;
+}
+
+.scrollTracker__circle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff6e5;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #FBF9F0;
+    box-shadow: 0 0 15px #F6EAA9;
+    opacity: 1;
+}
+
+.scrollTracker__compass {
+    position: fixed;
+    z-index: 20;
+    width: calc(44px + 3vh);
+    height: calc(44px + 3vh);
+    min-width: 44px;
+    min-height: 44px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.scrollTracker__compass--visible {
+    opacity: 1;
+}
+
+.scrollTracker__circle {
+    transition: opacity 300ms ease;
+}
+
+#scrollTracker[data-after-process="true"] .scrollTracker__circle {
+    opacity: 0;
+}
+
+#scrollTracker.scrollTracker--hidden-track .scrollTracker__line {
+    opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .scrollTracker {
+        right: 12px;
+        width: 14px;
+    }
+
+    .scrollTracker__line {
+        left: 4px;
+        width: 6px;
+    }
+
+    .scrollTracker__circle {
+        width: 18px;
+        height: 18px;
+        transform: translate(-50%, -50%);
+    }
+
+}
